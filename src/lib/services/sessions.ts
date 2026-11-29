@@ -5,6 +5,7 @@ import { schema } from "@/lib/db";
 import { getSkill } from "@/lib/content/curriculum";
 import type { Exercise } from "@/lib/content/types";
 import { evaluateAnswer, type Mark, type Verdict } from "@/lib/french/evaluate";
+import { explainMistake } from "@/lib/french/explain-mistake";
 import { langOfSkill } from "@/lib/content/languages";
 import { parisDate } from "@/lib/learning/dates";
 import { HttpError } from "@/lib/http-error";
@@ -28,6 +29,19 @@ export interface Feedback {
   canRetry: boolean;
   judgedBy: "local" | "ai";
   mistakeTag?: string;
+  /** Why the answer is wrong, from fixed grammar rules (works without AI). */
+  why?: string[];
+}
+
+/** Rule-based reasons for a wrong answer. A blank in the prompt is filled in, so "mes" is judged next to its noun. */
+function whyWrong(ex: Exercise, given: string, correct: string, choice: boolean): string[] | undefined {
+  // The exercise already explains its rule; only add reasons when its text is just the sentence and its translation.
+  if (ex.explanation && !/^\s*(«|“|You heard)/.test(ex.explanation)) return undefined;
+  const fill = (t: string) => (ex.prompt.includes("___") ? ex.prompt.replace("___", t).replace(/\s*\([^)]*\)\s*$/, "") : t);
+  let why = explainMistake(fill(given), fill(correct), langOfSkill(ex.skillId));
+  // Options can be English meanings: only grammar rules make sense there, not "missing word" lines.
+  if (choice) why = why.filter((w) => !/^Missing|isn't needed/.test(w));
+  return why.length ? why : undefined;
 }
 
 export interface ExerciseResult {
@@ -216,6 +230,7 @@ export async function submitAttempt(
       verdict: r.verdict, correctAnswer: r.expected, explanation: ex.explanation, note: r.note, rule: ex.rule,
       translation: ex.translation, chosenIndex: r.chosenIndex, correctIndex: r.correctIndex, canRetry: false, judgedBy: "local",
       mistakeTag: r.verdict === "incorrect" ? ex.skillId : undefined,
+      why: r.verdict === "incorrect" && !r.note ? whyWrong(ex, ex.options?.[r.chosenIndex] ?? "", r.expected, true) : undefined,
     };
   } else {
     const r = evaluateAnswer({
@@ -227,6 +242,7 @@ export async function submitAttempt(
       verdict: r.verdict, correctAnswer: r.verdict === "incorrect" ? r.closest : r.closest, explanation: ex.explanation, note: r.note,
       rule: ex.rule, translation: ex.translation, answerMarks: r.answerMarks, expectedMarks: r.expectedMarks, canRetry: false,
       judgedBy: "local", mistakeTag: r.mistakeTag,
+      why: r.verdict === "incorrect" && !r.note ? whyWrong(ex, answer, r.closest, false) : undefined,
     };
     // Free-form answers the local checker rejects can be re-judged by AI (no confusable match).
     if (r.verdict === "incorrect" && ex.allowAiJudge && judge && !ex.confusables?.some((c) => c.text.toLowerCase() === answer.trim().toLowerCase())) {
@@ -235,7 +251,7 @@ export async function submitAttempt(
         if (j) {
           feedback = {
             ...feedback, verdict: j.isCorrect ? "correct" : "incorrect", correctAnswer: j.isCorrect ? answer : j.correctedAnswer || r.closest,
-            note: j.explanation, judgedBy: "ai", mistakeTag: j.isCorrect ? undefined : j.mistakeTag ?? r.mistakeTag,
+            note: j.explanation, judgedBy: "ai", why: undefined, mistakeTag: j.isCorrect ? undefined : j.mistakeTag ?? r.mistakeTag,
             answerMarks: j.isCorrect ? undefined : feedback.answerMarks, expectedMarks: j.isCorrect ? undefined : feedback.expectedMarks,
           };
         }

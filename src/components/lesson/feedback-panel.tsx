@@ -95,6 +95,15 @@ export function FeedbackPanel({ feedback, seed, onContinue, onRetry, onReveal, h
                     </p>
                   </div>
                 )}
+                {showCorrection && feedback.why && feedback.why.length > 0 && (
+                  <div className="flex gap-2.5 rounded-xl bg-surface/80 px-3.5 py-2.5 text-[0.95rem]">
+                    <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium uppercase tracking-wide text-muted">Why</p>
+                      <ul className="mt-0.5 space-y-1">{feedback.why.map((w) => <li key={w}>{w}</li>)}</ul>
+                    </div>
+                  </div>
+                )}
                 {(v === "correct" || !feedback.note || feedback.note !== feedback.explanation) && feedback.explanation && (
                   <p className="text-[0.93rem] text-muted">{feedback.explanation}</p>
                 )}
