@@ -20,7 +20,7 @@ describe("French lesson material", () => {
 
   it("irregular verbs drilled in a topic have their forms in that topic's tables", () => {
     // Regular verbs follow the rule taught in the topic; irregular ones must be spelled out.
-    for (const id of ["w2-etre", "w2-avoir", "w5-modals", "w5-irregular", "w8-pc-irregular"]) {
+    for (const id of ["w2-etre", "w2-avoir", "w5-modals", "w5-irregular", "w6-reflexive", "w8-pc-irregular"]) {
       const s = getSkill(id);
       const firstCol = s.explanation.flatMap((x) => [...(x.table?.headers ?? []), ...(x.table?.rows.map((r) => r[0]) ?? [])]);
       for (const v of s.practice.conj?.verbs ?? []) expect(firstCol, `${id}: ${v}`).toContain(v);

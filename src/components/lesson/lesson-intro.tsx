@@ -165,12 +165,14 @@ function VerbCards({ table, speak }: { table: { headers: string[]; rows: string[
           {/* Six auto-sized columns (label, form, speaker × 2) so long forms like "comprennent" never wrap on a phone. */}
           <dl className="grid grid-cols-[auto_auto_auto_auto_auto_1fr] items-center gap-x-1.5 gap-y-0.5 whitespace-nowrap text-sm">
             {order.map((c, i) => {
-              const say = spokenCell(table.headers, row, c);
+              // Cells never contain the subject, so it is always added ("nous" + "nous amusons", "je" + "m'amuse").
+              const subject = table.headers[c].split("/")[0].trim();
+              const say = /^je$/i.test(subject) && /^[aeiouéèêh]/i.test(row[c]) ? `j'${row[c]}` : `${subject} ${row[c]}`;
               return (
                 <React.Fragment key={c}>
                   <dt className={`text-xs text-subtle ${i % 2 ? "pl-2 sm:pl-4" : ""}`}>{table.headers[c].split("/")[0].trim()}</dt>
                   <dd className="font-medium" lang={tl}>{row[c]}</dd>
-                  {say ? <SpeakButton onSpeak={() => speak(say)} className="size-6 [&_svg]:size-3.5" label={`Listen: ${say}`} /> : <span />}
+                  <SpeakButton onSpeak={() => speak(say)} className="size-6 [&_svg]:size-3.5" label={`Listen: ${say}`} />
                 </React.Fragment>
               );
             })}

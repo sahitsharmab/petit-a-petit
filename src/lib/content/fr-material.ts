@@ -370,7 +370,20 @@ export const FR_MATERIAL: Record<string, Material> = {
         { fr: "Il ne se rase pas.", en: "He doesn't shave." },
       ] },
     },
-    add: [{ heading: "Common reflexive verbs", body: "Many are about what you do to yourself, so English often just says 'get' or nothing.", table: t([
+    add: [{ heading: "Before a vowel: m', t', s'", body: "When the verb starts with a vowel or h, the pronoun loses its e. Never 'je se' or 'je me amuse'.", points: [
+      { label: "me → m'", rule: "with je", eg: "je m'amuse, je m'habille" },
+      { label: "te → t'", rule: "with tu", eg: "tu t'amuses, tu t'habilles" },
+      { label: "se → s'", rule: "with il, elle, ils, elles", eg: "il s'amuse, elles s'habillent" },
+      { label: "nous, vous", rule: "Never change", eg: "nous nous amusons, vous vous habillez" },
+    ], table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [
+      ["s'amuser", "m'amuse", "t'amuses", "s'amuse", "nous amusons", "vous amusez", "s'amusent"],
+      ["s'habiller", "m'habille", "t'habilles", "s'habille", "nous habillons", "vous habillez", "s'habillent"],
+      ["se lever", "me lève", "te lèves", "se lève", "nous levons", "vous levez", "se lèvent"],
+    ] }, examples: [
+      { fr: "Je m'amuse bien.", en: "I'm having a good time." },
+      { fr: "Tu t'habilles ?", en: "Are you getting dressed?" },
+      { fr: "Ils s'amusent au parc.", en: "They're having fun at the park." },
+    ] }, { heading: "Common reflexive verbs", body: "Many are about what you do to yourself, so English often just says 'get' or nothing.", table: t([
       ["se lever", "to get up"], ["se réveiller", "to wake up"], ["se coucher", "to go to bed"], ["se laver", "to wash"],
       ["s'habiller", "to get dressed"], ["se doucher", "to shower"], ["se promener", "to go for a walk"], ["se dépêcher", "to hurry"],
       ["se reposer", "to rest"], ["s'amuser", "to have fun"], ["s'appeler", "to be called"],
