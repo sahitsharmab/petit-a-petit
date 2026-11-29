@@ -162,21 +162,24 @@ function VerbCards({ table, speak }: { table: { headers: string[]; rows: string[
             <span className="font-semibold" lang={tl}>{row[0]}</span>
             {meaningOf(row[0]) && <span className="text-xs text-muted">{meaningOf(row[0])}</span>}
           </p>
-          {/* Six auto-sized columns (label, form, speaker × 2) so long forms like "comprennent" never wrap on a phone. */}
-          <dl className="grid grid-cols-[auto_auto_auto_auto_auto_1fr] items-center gap-x-1.5 gap-y-0.5 whitespace-nowrap text-sm">
-            {order.map((c, i) => {
+          {/* Phone: one person per line. Wider: je | nous, tu | vous, il | ils side by side. Columns auto-size so forms never wrap. */}
+          {[{ cols: [1, 2, 3, 4, 5, 6], cls: "grid-cols-[auto_auto_1fr] sm:hidden" }, { cols: order, cls: "hidden grid-cols-[auto_auto_auto_auto_auto_1fr] sm:grid" }].map((layout) => (
+          <dl key={layout.cls} className={`grid ${layout.cls} items-center gap-x-1.5 gap-y-0.5 whitespace-nowrap text-sm`}>
+            {layout.cols.map((c, i) => {
               // Cells never contain the subject, so it is always added ("nous" + "nous amusons", "je" + "m'amuse").
               const subject = table.headers[c].split("/")[0].trim();
-              const say = /^je$/i.test(subject) && /^[aeiouéèêh]/i.test(row[c]) ? `j'${row[c]}` : `${subject} ${row[c]}`;
+              const form = row[c].replace(/\(.*?\)/g, ""); // "allé(e)s" is said "allés"
+              const say = /^je$/i.test(subject) && /^[aeiouéèêh]/i.test(form) ? `j'${form}` : `${subject} ${form}`;
               return (
                 <React.Fragment key={c}>
-                  <dt className={`text-xs text-subtle ${i % 2 ? "pl-2 sm:pl-4" : ""}`}>{table.headers[c].split("/")[0].trim()}</dt>
+                  <dt className={`text-xs text-subtle ${layout.cols === order && i % 2 ? "pl-4" : ""}`}>{table.headers[c].split("/")[0].trim()}</dt>
                   <dd className="font-medium" lang={tl}>{row[c]}</dd>
                   <SpeakButton onSpeak={() => speak(say)} className="size-6 [&_svg]:size-3.5" label={`Listen: ${say}`} />
                 </React.Fragment>
               );
             })}
           </dl>
+          ))}
         </li>
       ))}
     </ul>

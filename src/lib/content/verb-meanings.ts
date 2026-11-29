@@ -5,7 +5,7 @@ export const VERB_MEANING: Record<string, string> = {
   pouvoir: "can, to be able to", vouloir: "to want", devoir: "must, to have to",
   savoir: "to know (a fact)", voir: "to see", dire: "to say", mettre: "to put", boire: "to drink",
   lire: "to read", écrire: "to write", prendre: "to take", finir: "to finish", attendre: "to wait (for)",
-  "se lever": "to get up", "s'amuser": "to have fun", "s'habiller": "to get dressed",
+  "se lever": "to get up", "se promener": "to go for a walk", "se coucher": "to go to bed", connaître: "to know (a person, a place)","s'amuser": "to have fun", "s'habiller": "to get dressed",
   comprendre: "to understand", apprendre: "to learn", venir: "to come", partir: "to leave", sortir: "to go out", dormir: "to sleep",
   // German
   wohnen: "to live", sein: "to be", haben: "to have", gehen: "to go (on foot)",

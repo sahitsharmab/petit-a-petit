@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FR_MATERIAL } from "@/lib/content/fr-material";
 import { courseSkills, getSkill } from "@/lib/content/curriculum";
+import { conjugate } from "@/lib/french/conjugate";
 
 describe("French lesson material", () => {
   it("every patch matches a real section, so no material is silently dropped", () => {
@@ -24,6 +25,19 @@ describe("French lesson material", () => {
       const s = getSkill(id);
       const firstCol = s.explanation.flatMap((x) => [...(x.table?.headers ?? []), ...(x.table?.rows.map((r) => r[0]) ?? [])]);
       for (const v of s.practice.conj?.verbs ?? []) expect(firstCol, `${id}: ${v}`).toContain(v);
+    }
+  });
+
+  it("past participles that break the -é / -i / -u rule are spelled out in their topic", () => {
+    const regular = (inf: string) => inf.replace(/^(se |s')/, "").replace(/er$/, "é").replace(/ir$/, "i").replace(/re$/, "u");
+    for (const s of courseSkills("fr")) {
+      const spec = s.practice.conj;
+      if (spec?.tense !== "passe_compose") continue;
+      const text = s.explanation.map((x) => [x.body, ...(x.points?.flatMap((p) => [p.rule, p.eg ?? ""]) ?? []), ...(x.table?.rows.flat() ?? [])].join(" ")).join(" ");
+      for (const v of spec.verbs) {
+        const part = conjugate(v, "passe_compose", "il").predicate.split(" ").pop()!;
+        if (part !== regular(v)) expect(text, `${s.id}: ${v} → ${part}`).toContain(part);
+      }
     }
   });
 

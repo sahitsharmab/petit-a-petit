@@ -310,7 +310,12 @@ export const FR_MATERIAL: Record<string, Material> = {
         { fr: "Nous dormons bien.", en: "We sleep well." },
         { fr: "Nous partons à huit heures.", en: "We're leaving at eight." },
       ] },
-      "The others": { more: [
+      "The others": {
+        points: [
+          { label: "savoir", rule: "Know a fact, or know how to", eg: "je sais nager, je sais où il habite" },
+          { label: "connaître", rule: "Know a person or a place", eg: "je connais Marie, je connais Paris" },
+        ],
+        more: [
         { fr: "Je sais nager.", en: "I can swim. (know how to)" },
         { fr: "Tu vois la tour ?", en: "Can you see the tower?" },
         { fr: "Je mets mon manteau.", en: "I'm putting on my coat." },
@@ -358,7 +363,13 @@ export const FR_MATERIAL: Record<string, Material> = {
   // ───────────── Week 6 ─────────────
   "w6-reflexive": {
     patch: {
-      "The extra pronoun": { more: [
+      "The extra pronoun": {
+        points: [
+          { label: "pronoun", rule: "Matches the subject, goes right before the verb", eg: "je me lave, tu te laves, ils se lavent" },
+          { label: "the verb", rule: "Normal -er endings", eg: "je me couche, nous nous couchons" },
+          { label: "se lever, se promener", rule: "e → è, except with nous and vous", eg: "je me promène, ils se promènent", note: "nous nous promenons, vous vous promenez" },
+        ],
+        more: [
         { fr: "Je me réveille à sept heures.", en: "I wake up at seven." },
         { fr: "Tu te couches tard.", en: "You go to bed late." },
         { fr: "Elle s'habille.", en: "She's getting dressed." },
@@ -379,6 +390,7 @@ export const FR_MATERIAL: Record<string, Material> = {
       ["s'amuser", "m'amuse", "t'amuses", "s'amuse", "nous amusons", "vous amusez", "s'amusent"],
       ["s'habiller", "m'habille", "t'habilles", "s'habille", "nous habillons", "vous habillez", "s'habillent"],
       ["se lever", "me lève", "te lèves", "se lève", "nous levons", "vous levez", "se lèvent"],
+      ["se promener", "me promène", "te promènes", "se promène", "nous promenons", "vous promenez", "se promènent"],
     ] }, examples: [
       { fr: "Je m'amuse bien.", en: "I'm having a good time." },
       { fr: "Tu t'habilles ?", en: "Are you getting dressed?" },
@@ -411,7 +423,18 @@ export const FR_MATERIAL: Record<string, Material> = {
   // ───────────── Week 7 ─────────────
   "w7-futur-proche": {
     patch: {
-      "Formula": { more: [
+      "Formula": {
+        points: [
+          { label: "aller", rule: "Conjugate it (you know it from week 2)", eg: "je vais, tu vas, il va, nous allons, vous allez, ils vont" },
+          { label: "+ infinitive", rule: "The second verb never changes", eg: "je vais parler, nous allons manger" },
+          { label: "reflexive", rule: "Pronoun matches the subject, before the infinitive", eg: "tu vas te coucher, nous allons nous coucher" },
+        ],
+        table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [
+          ["parler", "vais parler", "vas parler", "va parler", "allons parler", "allez parler", "vont parler"],
+          ["partir", "vais partir", "vas partir", "va partir", "allons partir", "allez partir", "vont partir"],
+          ["se coucher", "vais me coucher", "vas te coucher", "va se coucher", "allons nous coucher", "allez vous coucher", "vont se coucher"],
+        ] },
+        more: [
         { fr: "Tu vas venir ce soir ?", en: "Are you going to come tonight?" },
         { fr: "Il va pleuvoir.", en: "It's going to rain." },
         { fr: "Vous allez réserver ?", en: "Are you going to book?" },
@@ -446,7 +469,20 @@ export const FR_MATERIAL: Record<string, Material> = {
   // ───────────── Week 8 ─────────────
   "w8-pc-avoir": {
     patch: {
-      "Formula": { more: [
+      "Formula": {
+        body: "Present of avoir + past participle.",
+        points: [
+          { label: "avoir", rule: "Conjugate it (from week 2)", eg: "j'ai, tu as, il a, nous avons, vous avez, ils ont" },
+          { label: "-er → -é", rule: "parler → parlé", eg: "j'ai parlé, nous avons mangé" },
+          { label: "-ir → -i", rule: "finir → fini", eg: "tu as fini, ils ont choisi" },
+          { label: "-re → -u", rule: "attendre → attendu", eg: "il a attendu, vous avez vendu" },
+        ],
+        table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [
+          ["parler", "ai parlé", "as parlé", "a parlé", "avons parlé", "avez parlé", "ont parlé"],
+          ["finir", "ai fini", "as fini", "a fini", "avons fini", "avez fini", "ont fini"],
+          ["attendre", "ai attendu", "as attendu", "a attendu", "avons attendu", "avez attendu", "ont attendu"],
+        ] },
+        more: [
         { fr: "Tu as fini ?", en: "Have you finished?" },
         { fr: "Il a travaillé hier.", en: "He worked yesterday." },
         { fr: "Vous avez réservé ?", en: "Have you booked?" },
@@ -478,18 +514,44 @@ export const FR_MATERIAL: Record<string, Material> = {
   // ───────────── Week 9 ─────────────
   "w9-pc-etre": {
     patch: {
-      "Which verbs?": { more: [
+      "Which verbs?": {
+        points: [
+          { label: "être", rule: "Conjugate it (from week 2)", eg: "je suis, tu es, il est, nous sommes, vous êtes, ils sont" },
+          { label: "-er → -é", rule: "aller, arriver, rester, rentrer, tomber", eg: "allé, arrivé, resté, rentré, tombé" },
+          { label: "-ir → -i", rule: "partir, sortir", eg: "parti, sorti" },
+          { label: "-re → -u", rule: "descendre", eg: "descendu" },
+          { label: "irregular", rule: "venir → venu (also revenu, devenu)", eg: "je suis venu, il est revenu", note: "naître → né, mourir → mort" },
+        ],
+        more: [
         { fr: "Elle est partie ce matin.", en: "She left this morning." },
         { fr: "Nous sommes restés à la maison.", en: "We stayed at home." },
         { fr: "Il est tombé.", en: "He fell." },
         { fr: "Ils sont venus en train.", en: "They came by train." },
       ] },
-      "Agreement": { more: [
+      "Agreement": {
+        body: "With être, the participle agrees with the subject like an adjective. With je, tu, nous and vous it depends on who is talking.",
+        points: [
+          { label: "+ e", rule: "One woman", eg: "elle est allée, je suis allée" },
+          { label: "+ s", rule: "Several people (any man in the group)", eg: "ils sont allés, nous sommes allés" },
+          { label: "+ es", rule: "Several women", eg: "elles sont allées" },
+        ],
+        table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [
+          ["aller", "suis allé(e)", "es allé(e)", "est allé(e)", "sommes allé(e)s", "êtes allé(e)(s)", "sont allé(e)s"],
+          ["venir", "suis venu(e)", "es venu(e)", "est venu(e)", "sommes venu(e)s", "êtes venu(e)(s)", "sont venu(e)s"],
+          ["partir", "suis parti(e)", "es parti(e)", "est parti(e)", "sommes parti(e)s", "êtes parti(e)(s)", "sont parti(e)s"],
+        ] },
+        more: [
         { fr: "Marie est allée à Paris.", en: "Marie went to Paris." },
         { fr: "Mes parents sont arrivés.", en: "My parents have arrived." },
         { fr: "Les filles sont sorties.", en: "The girls went out." },
       ] },
-      "Reflexives": { more: [
+      "Reflexives": {
+        body: "All reflexive verbs use être. The pronoun goes before être, with m', t', s' before a vowel.",
+        table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [
+          ["se lever", "me suis levé(e)", "t'es levé(e)", "s'est levé(e)", "nous sommes levé(e)s", "vous êtes levé(e)(s)", "se sont levé(e)s"],
+          ["se coucher", "me suis couché(e)", "t'es couché(e)", "s'est couché(e)", "nous sommes couché(e)s", "vous êtes couché(e)(s)", "se sont couché(e)s"],
+        ] },
+        more: [
         { fr: "Je me suis levé à six heures.", en: "I got up at six." },
         { fr: "Elle s'est couchée tard.", en: "She went to bed late." },
         { fr: "Nous nous sommes promenés.", en: "We went for a walk." },
