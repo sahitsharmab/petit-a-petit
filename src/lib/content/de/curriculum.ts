@@ -41,6 +41,20 @@ export const DE_SKILLS: SkillDef[] = [
         body: "Use du with friends, family, children, and other students or young colleagues. Use Sie with strangers, landlords, shop staff, doctors and anyone you'd call Herr / Frau Müller. Sie takes the same verb form as sie (they).",
         examples: [{ fr: "Bist du müde?", en: "Are you tired? (to a friend)" }, { fr: "Sind Sie Frau Weber?", en: "Are you Mrs Weber? (polite)" }],
       },
+      {
+        heading: "my, your, his, her…",
+        body: "They work like ein: add -e before a feminine or plural noun.",
+        points: [
+          { label: "mein / meine", rule: "mein before a masculine or neuter noun, meine before a feminine or plural one", eg: "mein Freund · meine Wohnung · meine Schlüssel" },
+          { label: "sein / ihr", rule: "sein = his (or its), ihr = her or their", eg: "Sie besucht ihre Freundin." },
+          { label: "Ihr", rule: "with a capital: your, when you say Sie", eg: "Vielen Dank für Ihre Hilfe." },
+        ],
+        table: { headers: ["English", "masc. / neuter", "fem. / plural"], rows: [
+          ["my", "mein", "meine"], ["your (du)", "dein", "deine"], ["his / its", "sein", "seine"], ["her / their", "ihr", "ihre"],
+          ["our", "unser", "unsere"], ["your (ihr)", "euer", "eure"], ["your (Sie)", "Ihr", "Ihre"],
+        ] },
+        examples: [{ fr: "Du bist mein Freund.", en: "You are my friend." }, { fr: "Wo sind deine Schlüssel?", en: "Where are your keys?" }],
+      },
     ],
     tip: "sie can mean she, they, or (as Sie) you. The verb ending and the capital letter tell you which: sie ist (she is), sie sind (they are), Sie sind (you are).",
     practice: { types: ["multiple_choice", "fill_blank", "translation", "listening"] },
@@ -58,7 +72,7 @@ export const DE_SKILLS: SkillDef[] = [
       {
         heading: "Stems ending in -t or -d",
         body: "Add an -e- before -st and -t so you can pronounce it: arbeiten → du arbeitest, er arbeitet. finden → du findest, er findet.",
-        examples: [{ fr: "Ich wohne in Berlin.", en: "I live in Berlin." }, { fr: "Arbeitest du heute?", en: "Are you working today?" }],
+        examples: [{ fr: "Ich wohne in Berlin.", en: "I live in Berlin." }, { fr: "Arbeitest du heute?", en: "Are you working today?" }, { fr: "Ihr kommt aus England.", en: "You (plural) come from England. (aus = from)" }, { fr: "Sie spielt gern Tennis.", en: "She likes playing tennis. (gern = with pleasure)" }],
       },
       {
         heading: "One present for everything",
@@ -86,6 +100,7 @@ export const DE_SKILLS: SkillDef[] = [
       {
         heading: "Greetings",
         body: "Guten Morgen · Guten Tag · Guten Abend · Hallo (informal) · Danke · Bitte · Tschüss (informal) · Auf Wiedersehen.",
+        examples: [{ fr: "Guten Morgen, wie geht es Ihnen?", en: "Good morning, how are you? (formal)" }, { fr: "Hallo, wie geht's?", en: "Hi, how are you? (informal)" }],
       },
     ],
     tip: "Every noun is capitalised in German: das Haus, der Kaffee, die Arbeit.",
@@ -109,7 +124,7 @@ export const DE_SKILLS: SkillDef[] = [
     objectives: ["Conjugate haben in the present", "Use es gibt for 'there is'"],
     explanation: [
       { heading: "Conjugation", body: "Watch du hast and er hat: the b disappears.", table: { headers: ["Subject", "haben"], rows: [["ich", "habe"], ["du", "hast"], ["er / sie / es", "hat"], ["wir", "haben"], ["ihr", "habt"], ["sie / Sie", "haben"]] } },
-      { heading: "es gibt = there is / there are", body: "Es gibt + accusative: Es gibt einen Supermarkt hier. Es gibt keine Milch mehr.", examples: [{ fr: "Ich habe einen Termin.", en: "I have an appointment." }, { fr: "Gibt es hier ein Café?", en: "Is there a café here?" }] },
+      { heading: "es gibt = there is / there are", body: "Es gibt + accusative: Es gibt einen Supermarkt hier. Es gibt keine Milch mehr.", examples: [{ fr: "Ich habe einen Termin um zehn Uhr.", en: "I have an appointment at ten. (um … Uhr = at … o'clock)" }, { fr: "Gibt es hier ein Café?", en: "Is there a café here?" }] },
       { heading: "Age uses sein", body: "Unlike French, German uses sein for age: Ich bin dreißig (Jahre alt)." },
     ],
     practice: { types: ["multiple_choice", "conjugation", "fill_blank", "translation", "listening"] },
@@ -191,7 +206,12 @@ export const DE_SKILLS: SkillDef[] = [
     explanation: [
       { heading: "Places", body: "nach + city or country (nach Berlin, nach Spanien) · in + place you're in (in Berlin, in der Stadt) · aus = from (Ich komme aus England) · zu = to a person or building (zum Arzt, zur Arbeit) · nach Hause (home) / zu Hause (at home).", examples: [{ fr: "Ich fahre morgen nach Hamburg.", en: "I'm going to Hamburg tomorrow." }] },
       { heading: "Everyday prepositions", body: "mit (with, by): mit dem Bus · bei (at someone's place / company): bei Freunden, bei Siemens · für (for): für dich · von (from, of): von meiner Mutter · um (at a time): um acht Uhr.", examples: [{ fr: "Ich wohne bei meiner Schwester.", en: "I'm staying at my sister's." }] },
-      { heading: "Contractions", body: "zu dem → zum, zu der → zur, in dem → im, bei dem → beim, in das → ins." },
+      { heading: "The article changes after mit, bei, von, zu, aus, nach", body: "These always take the dative (full detail in week 10).", points: [
+        { label: "der / das → dem", rule: "masculine and neuter", eg: "mit dem Bus" },
+        { label: "die → der", rule: "feminine", eg: "von der Arbeit" },
+        { label: "ein → einem", rule: "eine → einer, with a / an", eg: "Ich arbeite bei einer Bank." },
+      ] },
+      { heading: "Contractions", body: "zu dem → zum, zu der → zur, in dem → im, bei dem → beim, in das → ins.", examples: [{ fr: "Wir treffen uns um acht Uhr.", en: "We're meeting at eight. (sich treffen = to meet up)" }] },
     ],
     practice: { types: ["multiple_choice", "fill_blank", "translation", "sentence_builder", "listening"] },
   }),
@@ -201,7 +221,8 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "können, wollen, müssen, möchten, dürfen — with the infinitive at the end.",
     objectives: ["Conjugate the main modal verbs", "Put the second verb at the end, and use polite ich möchte"],
     explanation: [
-      { heading: "Conjugations", body: "ich and er/sie/es have the same form and no ending.", table: { headers: ["", "können", "wollen", "müssen", "möchten"], rows: [["ich", "kann", "will", "muss", "möchte"], ["du", "kannst", "willst", "musst", "möchtest"], ["er/sie/es", "kann", "will", "muss", "möchte"], ["wir", "können", "wollen", "müssen", "möchten"], ["ihr", "könnt", "wollt", "müsst", "möchtet"], ["sie/Sie", "können", "wollen", "müssen", "möchten"]] } },
+      { heading: "Conjugations", body: "ich and er/sie/es have the same form and no ending.", table: { headers: ["", "können", "wollen", "müssen", "möchten", "dürfen"], rows: [["ich", "kann", "will", "muss", "möchte", "darf"], ["du", "kannst", "willst", "musst", "möchtest", "darfst"], ["er/sie/es", "kann", "will", "muss", "möchte", "darf"], ["wir", "können", "wollen", "müssen", "möchten", "dürfen"], ["ihr", "könnt", "wollt", "müsst", "möchtet", "dürft"], ["sie/Sie", "können", "wollen", "müssen", "möchten", "dürfen"]] } },
+      { heading: "man = one, you, people", body: "For rules and things people in general do. man takes the er / sie / es form.", examples: [{ fr: "Hier darf man nicht parken.", en: "You're not allowed to park here." }, { fr: "Wie sagt man das auf Deutsch?", en: "How do you say that in German?" }] },
       { heading: "The infinitive goes to the end", body: "The modal is in second position; the other verb waits at the end of the sentence: Ich kann heute nicht kommen. Wir müssen morgen früh aufstehen.", examples: [{ fr: "Kann ich mit Karte bezahlen?", en: "Can I pay by card?" }] },
       { heading: "Politeness", body: "Ich möchte (I'd like) is softer than ich will. In shops and cafés: Ich möchte einen Kaffee, bitte. Even more polite: Ich hätte gern einen Kaffee." },
     ],
@@ -224,7 +245,7 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "aufstehen → ich stehe auf: the prefix jumps to the end.",
     objectives: ["Split separable verbs in the present", "Recognise common prefixes: an-, auf-, aus-, ein-, mit-, fern-"],
     explanation: [
-      { heading: "The prefix goes to the end", body: "In a normal sentence the verb part is in second position and the prefix goes to the very end.", table: { headers: ["infinitive", "sentence"], rows: [["aufstehen", "Ich stehe um sieben Uhr auf."], ["einkaufen", "Wir kaufen am Samstag ein."], ["anrufen", "Ich rufe dich morgen an."], ["fernsehen", "Er sieht jeden Abend fern."], ["anfangen", "Der Kurs fängt um neun an."]] } },
+      { heading: "The prefix goes to the end", body: "In a normal sentence the verb part is in second position and the prefix goes to the very end.", table: { headers: ["infinitive", "sentence"], rows: [["aufstehen", "Ich stehe um sieben Uhr auf."], ["einkaufen", "Wir kaufen am Samstag ein."], ["anrufen", "Ich rufe dich morgen an."], ["fernsehen", "Er sieht jeden Abend fern."], ["anfangen", "Der Kurs fängt um neun an."], ["mitkommen", "Kommst du mit ins Kino?"], ["ankommen", "Der Zug kommt um acht an."]] } },
       { heading: "With a modal, it stays together", body: "Ich muss früh aufstehen. Kannst du mich anrufen?", examples: [{ fr: "Wann stehst du auf?", en: "When do you get up?" }] },
     ],
     tip: "The stress is on the prefix: AUFstehen, EINkaufen, ANrufen.",
@@ -235,8 +256,12 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "Wie spät ist es? Es ist halb acht.",
     objectives: ["Tell the time", "Describe your day in sequence"],
     explanation: [
+      { heading: "Numbers for the clock", body: "13 to 19 are the unit + zehn: dreizehn, vierzehn… 20 is zwanzig, 21 einundzwanzig (one-and-twenty), 30 dreißig.", table: { headers: ["German", "English"], rows: [
+        ["eins", "1"], ["zwei", "2"], ["drei", "3"], ["vier", "4"], ["fünf", "5"], ["sechs", "6"],
+        ["sieben", "7"], ["acht", "8"], ["neun", "9"], ["zehn", "10"], ["elf", "11"], ["zwölf", "12"],
+      ] } },
       { heading: "Telling the time", body: "Es ist acht Uhr (8:00) · Viertel nach acht (8:15) · halb neun (8:30 — half TO nine!) · Viertel vor neun (8:45). Official times use 24h: fünfzehn Uhr dreißig (15:30). At a time: um acht Uhr." },
-      { heading: "Sequencing", body: "zuerst (first) · dann (then) · danach (after that) · später (later) · am Morgen / am Nachmittag / am Abend. Remember verb second: Dann frühstücke ich.", examples: [{ fr: "Zuerst trinke ich einen Kaffee, dann gehe ich zur Arbeit.", en: "First I drink a coffee, then I go to work." }] },
+      { heading: "Sequencing", body: "zuerst (first) · dann (then) · danach (after that) · später (later) · am Morgen / am Nachmittag / am Abend. Remember verb second: Dann frühstücke ich. von … bis = from … to: von neun bis fünf.", examples: [{ fr: "Ich arbeite von neun bis fünf.", en: "I work from nine to five." }, { fr: "Zuerst trinke ich einen Kaffee, dann gehe ich zur Arbeit.", en: "First I drink a coffee, then I go to work." }] },
     ],
     tip: "halb neun = 8:30, not 9:30. Think « half way to nine ».",
     practice: { types: ["multiple_choice", "fill_blank", "sentence_builder", "translation", "listening"] },
@@ -270,6 +295,13 @@ export const DE_SKILLS: SkillDef[] = [
     explanation: [
       { heading: "Formula", body: "haben in second position + past participle at the end. Regular participle: ge + stem + t (kaufen → gekauft, machen → gemacht, arbeiten → gearbeitet).", examples: [{ fr: "Ich habe ein Buch gekauft.", en: "I bought a book." }, { fr: "Wir haben lange gearbeitet.", en: "We worked for a long time." }] },
       { heading: "No ge- for some verbs", body: "Verbs ending in -ieren and verbs starting with be-, ver-, er- have no ge-: telefonieren → telefoniert, bezahlen → bezahlt, besuchen → besucht." },
+      { heading: "All the persons", body: "Only haben changes. The participle stays the same.", table: { headers: ["", "ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"], rows: [
+        ["kaufen", "habe gekauft", "hast gekauft", "hat gekauft", "haben gekauft", "habt gekauft", "haben gekauft"],
+        ["machen", "habe gemacht", "hast gemacht", "hat gemacht", "haben gemacht", "habt gemacht", "haben gemacht"],
+        ["spielen", "habe gespielt", "hast gespielt", "hat gespielt", "haben gespielt", "habt gespielt", "haben gespielt"],
+        ["arbeiten", "habe gearbeitet", "hast gearbeitet", "hat gearbeitet", "haben gearbeitet", "habt gearbeitet", "haben gearbeitet"],
+        ["besuchen", "habe besucht", "hast besucht", "hat besucht", "haben besucht", "habt besucht", "haben besucht"],
+      ] } },
       { heading: "Meaning", body: "In speech, the Perfekt covers English 'I bought', 'I have bought' and 'I did buy'." },
     ],
     tip: "Separable verbs put ge between prefix and stem: einkaufen → eingekauft.",
@@ -280,7 +312,7 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "gegessen, getrunken, gesehen, gelesen, geschrieben, genommen…",
     objectives: ["Use the most common irregular participles with haben", "Talk about what you did"],
     explanation: [
-      { heading: "Memorise these (-en participles)", body: "", table: { headers: ["infinitive", "participle", "example"], rows: [["essen", "gegessen", "ich habe gegessen"], ["trinken", "getrunken", "ich habe getrunken"], ["sehen", "gesehen", "ich habe gesehen"], ["lesen", "gelesen", "ich habe gelesen"], ["schreiben", "geschrieben", "ich habe geschrieben"], ["nehmen", "genommen", "ich habe genommen"], ["sprechen", "gesprochen", "ich habe gesprochen"], ["finden", "gefunden", "ich habe gefunden"], ["schlafen", "geschlafen", "ich habe geschlafen"], ["helfen", "geholfen", "ich habe geholfen"]] } },
+      { heading: "Memorise these (-en participles)", body: "haben does the changing: ich habe, du hast, er hat, wir haben, ihr habt, sie haben + the participle.", table: { headers: ["infinitive", "participle", "example"], rows: [["essen", "gegessen", "ich habe gegessen"], ["trinken", "getrunken", "ich habe getrunken"], ["sehen", "gesehen", "ich habe gesehen"], ["lesen", "gelesen", "ich habe gelesen"], ["schreiben", "geschrieben", "ich habe geschrieben"], ["nehmen", "genommen", "ich habe genommen"], ["sprechen", "gesprochen", "ich habe gesprochen"], ["finden", "gefunden", "ich habe gefunden"], ["schlafen", "geschlafen", "ich habe geschlafen"], ["helfen", "geholfen", "ich habe geholfen"]] } },
       { heading: "Mixed ones", body: "bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt." },
     ],
     practice: { types: ["multiple_choice", "conjugation", "fill_blank", "translation", "listening"] },
@@ -291,7 +323,10 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "Movement and change: ich bin gefahren, sie ist gekommen.",
     objectives: ["Choose sein vs haben as the auxiliary", "Use common sein participles"],
     explanation: [
-      { heading: "Which verbs?", body: "Verbs of movement from A to B and change of state take sein: gehen (gegangen), fahren (gefahren), kommen (gekommen), fliegen (geflogen), laufen (gelaufen), aufstehen (aufgestanden), ankommen (angekommen), werden (geworden), plus bleiben (geblieben) and sein (gewesen).", examples: [{ fr: "Ich bin nach Berlin gefahren.", en: "I went to Berlin." }] },
+      { heading: "Which verbs?", body: "Verbs of movement from A to B and change of state take sein: gehen (gegangen), fahren (gefahren), kommen (gekommen), fliegen (geflogen), laufen (gelaufen), aufstehen (aufgestanden), ankommen (angekommen), werden (geworden), plus bleiben (geblieben) and sein (gewesen).", points: [
+        { label: "sein", rule: "moving from A to B, changing state, bleiben, sein", eg: "Ich bin nach Berlin gefahren." },
+        { label: "haben", rule: "every other verb", eg: "Ich habe viel gearbeitet." },
+      ] },
       { heading: "Conjugate sein", body: "", table: { headers: ["", "gehen"], rows: [["ich", "bin gegangen"], ["du", "bist gegangen"], ["er / sie", "ist gegangen"], ["wir", "sind gegangen"], ["ihr", "seid gegangen"], ["sie / Sie", "sind gegangen"]] } },
       { heading: "No agreement", body: "Unlike French, the participle never changes: er ist gekommen, sie ist gekommen, sie sind gekommen." },
     ],
@@ -304,6 +339,9 @@ export const DE_SKILLS: SkillDef[] = [
     objectives: ["Situate events in the past", "Distinguish vor, seit and für"],
     explanation: [
       { heading: "Past markers", body: "gestern (yesterday) · vorgestern · gestern Abend · letzte Woche · letztes Jahr · heute Morgen." },
+      { heading: "war and hatte", body: "For sein and haben, Germans use a short past instead of the Perfekt: ich war (I was), ich hatte (I had).", table: { headers: ["", "ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"], rows: [
+        ["sein", "war", "warst", "war", "waren", "wart", "waren"], ["haben", "hatte", "hattest", "hatte", "hatten", "hattet", "hatten"],
+      ] }, examples: [{ fr: "Letzte Woche war ich krank.", en: "Last week I was ill." }, { fr: "Gestern hatte ich keine Zeit.", en: "Yesterday I had no time." }] },
       { heading: "vor / seit / für", body: "vor + time = ago (Ich bin vor zwei Jahren gekommen). seit + time with the PRESENT = since/for, still true (Ich wohne seit zwei Jahren hier). für = for a planned period (Ich fahre für eine Woche nach Wien).", examples: [{ fr: "Ich lerne seit sechs Monaten Deutsch.", en: "I've been learning German for six months." }] },
     ],
     practice: { types: ["multiple_choice", "fill_blank", "translation", "sentence_builder"] },
@@ -336,7 +374,7 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "und, aber, oder, denn — and weil, dass, wenn send the verb to the end.",
     objectives: ["Join sentences with und, aber, oder, denn", "Put the verb at the end after weil, dass, wenn"],
     explanation: [
-      { heading: "No change in word order", body: "und (and) · aber (but) · oder (or) · denn (because) · sondern (but rather): Ich bleibe zu Hause, denn ich bin krank." },
+      { heading: "No change in word order", body: "und (and) · aber (but) · oder (or) · denn (because) · sondern (but rather): Ich bleibe zu Hause, denn ich bin krank.", examples: [{ fr: "Ich bin müde, aber ich muss noch kochen.", en: "I'm tired, but I still have to cook. (noch = still)" }] },
       { heading: "Verb to the end", body: "weil (because) · dass (that) · wenn (if / when) · ob (whether): Ich bleibe zu Hause, weil ich krank bin. Ich glaube, dass er heute kommt.", examples: [{ fr: "Ich komme nicht, weil ich arbeiten muss.", en: "I'm not coming because I have to work." }, { fr: "Wenn du willst, können wir zusammen essen.", en: "If you want, we can eat together." }] },
       { heading: "Comma", body: "German always puts a comma before weil, dass, wenn and ob." },
     ],

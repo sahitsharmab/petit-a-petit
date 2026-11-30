@@ -31,7 +31,7 @@ describe("intro table audio", () => {
         if (!sec.table) continue;
         const { headers, rows } = sec.table;
         // Verb headings: tables whose rows are subjects (je, ich…) or the "" label column of a conjugation table.
-        headers.forEach((h, c) => { if (c > 0 && /(er|ir|re|oir|en|ln|rn)$/.test(h) && !/^(masculine|neuter|feminine|singular|plural|pattern)$/i.test(h) && !meaningOf(h)) missing.push(`${s.id}: ${h}`); });
+        headers.forEach((h, c) => { if (c > 0 && /(er|ir|re|oir|en|ln|rn)$/.test(h) && !/^(masculine|neuter|feminine|singular|plural|pattern|wir|ihr)$|\//i.test(h) && !meaningOf(h)) missing.push(`${s.id}: ${h}`); });
         const inf = headers.findIndex((h) => /^infinitive$/i.test(h));
         const verbLabels = headers[0] === "" && headers.slice(1).every((h) => /^(je|nous|ils)$/.test(h));
         for (const row of rows) {

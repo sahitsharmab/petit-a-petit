@@ -31,6 +31,36 @@ export const FR_MATERIAL: Record<string, Material> = {
         { fr: "On peut se tutoyer ?", en: "Shall we say tu to each other?" },
       ] },
     },
+    add: [
+      {
+        heading: "être (to be), for now",
+        body: "You'll need « to be » straight away. It's irregular: learn it as it is (more in week 2).",
+        table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [["être", "suis", "es", "est", "sommes", "êtes", "sont"]] },
+        examples: [
+          { fr: "Nous sommes à Paris.", en: "We are in Paris." },
+          { fr: "Il est à la maison.", en: "He is at home." },
+        ],
+      },
+      {
+        heading: "my, your, his, her…",
+        body: "The word matches the thing you own, not the owner.",
+        points: [
+          { label: "mon / ma / mes", rule: "my: mon before a masculine noun, ma before a feminine one, mes before a plural", eg: "mon ami · ma maison · mes clés" },
+          { label: "son / sa / ses", rule: "his OR her: it follows the thing, not the person", eg: "Elle cherche son téléphone.", note: "son téléphone = his phone or her phone" },
+          { label: "vowel", rule: "before a vowel sound, ma / ta / sa become mon / ton / son", eg: "mon amie" },
+        ],
+        table: { headers: ["English", "masculine", "feminine", "plural"], rows: [
+          ["my", "mon", "ma", "mes"], ["your (tu)", "ton", "ta", "tes"], ["his / her", "son", "sa", "ses"],
+          ["our", "notre", "notre", "nos"], ["your (vous)", "votre", "votre", "vos"], ["their", "leur", "leur", "leurs"],
+        ] },
+        examples: [
+          { fr: "Tu es mon ami.", en: "You are my friend." },
+          { fr: "J'ai oublié mes clés.", en: "I forgot my keys." },
+          { fr: "C'est notre appartement.", en: "It's our flat." },
+          { fr: "Ils vendent leur voiture.", en: "They are selling their car." },
+        ],
+      },
+    ],
   },
   "w1-er-present": {
     patch: {
@@ -76,6 +106,7 @@ export const FR_MATERIAL: Record<string, Material> = {
     patch: {
       "Uses": { more: [
         { fr: "Je suis anglais.", en: "I'm English." },
+        { fr: "Je suis à Paris pour le travail.", en: "I'm in Paris for work. (pour = for)" },
         { fr: "Elle est infirmière.", en: "She's a nurse." },
         { fr: "Nous sommes fatigués.", en: "We're tired." },
         { fr: "Ils sont à la maison.", en: "They're at home." },
@@ -93,6 +124,7 @@ export const FR_MATERIAL: Record<string, Material> = {
     patch: {
       "Age uses avoir": { more: [
         { fr: "J'ai trente ans.", en: "I'm thirty." },
+        { fr: "Vous avez une chambre pour ce soir ?", en: "Do you have a room for tonight? (pour = for)" },
         { fr: "Tu as quel âge ?", en: "How old are you?" },
         { fr: "Nous avons deux enfants.", en: "We have two children." },
         { fr: "Elle a une voiture.", en: "She has a car." },
@@ -153,6 +185,9 @@ export const FR_MATERIAL: Record<string, Material> = {
     patch: {
       "Every noun is masculine or feminine": { more: [
         { fr: "le pain, la baguette", en: "the bread, the baguette" },
+        { fr: "Les clés sont sur la table.", en: "The keys are on the table. (sur = on)" },
+        { fr: "Il y a un problème avec la douche.", en: "There's a problem with the shower. (avec = with)" },
+        { fr: "J'ai un rendez-vous chez le médecin.", en: "I have an appointment at the doctor's. (chez = at someone's place)" },
         { fr: "la station, la réservation", en: "the station, the booking (-tion: feminine)" },
         { fr: "le fromage, le logement", en: "the cheese, the housing (-age, -ment: masculine)" },
       ] },
@@ -257,6 +292,7 @@ export const FR_MATERIAL: Record<string, Material> = {
       { fr: "Comment tu t'appelles ?", en: "What's your name?" },
       { fr: "Quelle heure est-il ?", en: "What time is it?" },
       { fr: "Qui est-ce ?", en: "Who is it?" },
+      { fr: "À quelle heure ouvre la banque ?", en: "What time does the bank open? (ouvrir works like an -er verb: il ouvre)" },
     ] }],
   },
   "w4-prepositions": {
@@ -282,7 +318,16 @@ export const FR_MATERIAL: Record<string, Material> = {
       { fr: "La pharmacie est à côté de la banque.", en: "The pharmacy is next to the bank." },
       { fr: "Je dîne chez des amis.", en: "I'm having dinner at friends'." },
       { fr: "Un café sans sucre, s'il vous plaît.", en: "A coffee without sugar, please." },
-    ] }],
+    ] }, {
+      heading: "venir (to come)",
+      body: "You'll use venir with à, de and avec all the time. It's irregular: learn it as it is (more in week 5).",
+      table: { headers: ["", "je", "tu", "il / elle", "nous", "vous", "ils / elles"], rows: [["venir", "viens", "viens", "vient", "venons", "venez", "viennent"]] },
+      examples: [
+        { fr: "Je viens avec toi.", en: "I'm coming with you." },
+        { fr: "Je viens de Londres.", en: "I come from London." },
+        { fr: "Pourquoi tu ne viens pas ?", en: "Why aren't you coming?" },
+      ],
+    }],
   },
   // ───────────── Week 5 ─────────────
   "w5-irregular": {
@@ -563,6 +608,7 @@ export const FR_MATERIAL: Record<string, Material> = {
       "Past markers": { table: t([
         ["hier", "yesterday"], ["avant-hier", "the day before yesterday"], ["hier soir", "last night, yesterday evening"], ["ce matin", "this morning"],
         ["la semaine dernière", "last week"], ["le mois dernier", "last month"], ["l'année dernière", "last year"], ["déjà", "already"],
+        ["toute la journée", "all day"], ["toute la nuit", "all night"], ["toute la semaine", "all week"], ["tout le week-end", "all weekend"],
       ]) },
       "il y a / depuis / pendant": { more: [
         { fr: "Je suis arrivé il y a deux ans.", en: "I arrived two years ago." },
@@ -571,6 +617,15 @@ export const FR_MATERIAL: Record<string, Material> = {
         { fr: "Depuis quand tu es là ?", en: "Since when have you been here?" },
       ] },
     },
+    add: [{
+      heading: "The weather, then and now",
+      body: "Weather verbs only use il. In the past they take avoir.",
+      points: [
+        { label: "pleuvoir", rule: "il pleut (it's raining) → il a plu (it rained)", eg: "Hier, il a plu toute la journée.", note: "plu is irregular: learn it as it is" },
+        { label: "neiger", rule: "il neige → il a neigé", eg: "Il a neigé toute la nuit." },
+        { label: "il fait…", rule: "il fait beau / froid → il a fait beau / froid", eg: "Il a fait beau tout le week-end." },
+      ],
+    }],
   },
   // ───────────── Week 10 ─────────────
   "w10-object-pronouns": {
@@ -585,6 +640,7 @@ export const FR_MATERIAL: Record<string, Material> = {
         { fr: "Je lui téléphone ce soir.", en: "I'm calling him / her tonight." },
         { fr: "Tu leur parles ?", en: "Are you talking to them?" },
         { fr: "Je ne lui dis rien.", en: "I'm not telling him / her anything." },
+        { fr: "Je lui envoie un message.", en: "I'm sending him / her a message. (envoyer: j'envoie, tu envoies, il envoie, nous envoyons)" },
       ] },
       "With two verbs": { more: [
         { fr: "Je vais l'appeler.", en: "I'm going to call him / her." },

@@ -213,7 +213,7 @@ export const DE_BANK: Record<string, SkillBank> = {
       s("a-s3", "Das Haus ist alt.", "The house is old.", { distractors: ["Die"] }),
       s("a-s4", "Das ist eine Bäckerei.", "That's a bakery.", { distractors: ["ein"] }),
       s("a-s5", "Wo ist der Bahnhof?", "Where is the station?", { distractors: ["das"] }),
-      s("a-s6", "Die Zeitung liegt auf dem Tisch.", "The newspaper is on the table."),
+      s("a-s6", "Die Zeitung ist hier.", "The newspaper is here."),
     ],
   },
 
@@ -574,7 +574,7 @@ export const DE_BANK: Record<string, SkillBank> = {
       s("pi-s1", "Ich habe heute noch nichts gegessen.", "I haven't eaten anything yet today."),
       s("pi-s2", "Hast du den Film gesehen?", "Have you seen the film?", { distractors: ["geseht"] }),
       s("pi-s3", "Wir haben lange miteinander gesprochen.", "We talked to each other for a long time."),
-      s("pi-s4", "Er hat mir einen Brief geschrieben.", "He wrote me a letter."),
+      s("pi-s4", "Er hat einen Brief geschrieben.", "He wrote a letter."),
       s("pi-s5", "Ich habe gut geschlafen.", "I slept well.", { distractors: ["bin"] }),
     ],
   },

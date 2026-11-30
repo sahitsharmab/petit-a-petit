@@ -15,7 +15,8 @@ export const VERB_MEANING: Record<string, string> = {
   nehmen: "to take", lesen: "to read", sehen: "to see", trinken: "to drink", schreiben: "to write",
   finden: "to find", helfen: "to help",
   aufstehen: "to get up", einkaufen: "to go shopping", anrufen: "to call (phone)", fernsehen: "to watch TV",
-  anfangen: "to begin",
+  anfangen: "to begin", kaufen: "to buy", machen: "to do, to make", spielen: "to play", arbeiten: "to work", besuchen: "to visit",
+  mitkommen: "to come along", ankommen: "to arrive",
 };
 
 export const meaningOf = (word: string): string | undefined => VERB_MEANING[word.trim()];
