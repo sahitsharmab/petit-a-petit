@@ -630,7 +630,13 @@ export const FR_MATERIAL: Record<string, Material> = {
   // ───────────── Week 10 ─────────────
   "w10-object-pronouns": {
     patch: {
-      "Direct objects": { more: [
+      "Direct objects": { body: "le, la, l', les replace the person or thing (with its le / la / les). They go right BEFORE the verb.", points: [
+        { label: "le", rule: "a masculine person or thing", eg: "Il prend le bus. → Il le prend." },
+        { label: "la", rule: "a feminine person or thing", eg: "Je regarde la télé. → Je la regarde." },
+        { label: "l'", rule: "le / la before a vowel", eg: "J'aime le café. → Je l'aime." },
+        { label: "les", rule: "plural", eg: "Nous aimons les enfants. → Nous les aimons." },
+        { label: "ne … pas", rule: "ne before the pronoun, pas after the verb", eg: "Je ne vois pas la gare. → Je ne la vois pas." },
+      ], more: [
         { fr: "Tu connais Marie ? — Oui, je la connais.", en: "Do you know Marie? — Yes, I know her." },
         { fr: "Où sont les clés ? — Je les ai.", en: "Where are the keys? — I've got them." },
         { fr: "Je l'aime.", en: "I love him / her / it." },
@@ -651,18 +657,36 @@ export const FR_MATERIAL: Record<string, Material> = {
   },
   "w10-y-en": {
     patch: {
-      "y = there": { more: [
+      "y = there": { body: "y replaces a place. The small word in front of it (à, au, en, dans, chez, sur…) disappears too.", points: [
+        { label: "à / au / aux", rule: "a city, a building, a place you go to", eg: "Je vais à Paris. → J'y vais." },
+        { label: "en", rule: "a country or region", eg: "Nous habitons en France. → Nous y habitons." },
+        { label: "dans / chez / sur", rule: "inside, at someone's place, on", eg: "Il est dans la cuisine. → Il y est." },
+      ], more: [
         { fr: "Tu vas à la gare ? — Oui, j'y vais.", en: "Are you going to the station? — Yes, I'm going (there)." },
         { fr: "On y va !", en: "Let's go!" },
         { fr: "J'y suis depuis lundi.", en: "I've been there since Monday." },
         { fr: "Je n'y vais pas.", en: "I'm not going (there)." },
       ] },
-      "en = some / of it": { more: [
+      "en = some / of it": { body: "en replaces du / de la / des / de + the thing. The thing disappears too.", points: [
+        { label: "du / de la / des", rule: "some of something", eg: "Elle mange du fromage. → Elle en mange." },
+        { label: "a number", rule: "the number stays, at the end", eg: "Je voudrais trois croissants. → J'en voudrais trois." },
+        { label: "pas de", rule: "none of something", eg: "Il n'a pas de voiture. → Il n'en a pas." },
+      ], more: [
         { fr: "Tu as des enfants ? — Oui, j'en ai deux.", en: "Do you have children? — Yes, I have two." },
         { fr: "Il y a du pain ? — Non, il n'y en a pas.", en: "Is there any bread? — No, there isn't any." },
         { fr: "Tu veux du café ? — Oui, j'en veux bien.", en: "Do you want some coffee? — Yes, I'd love some." },
       ] },
     },
+    add: [{
+      heading: "Where y and en go",
+      body: "Same place as le / la: right before the verb.",
+      points: [
+        { label: "before the verb", rule: "subject + y / en + verb", eg: "Elle en mange." },
+        { label: "j'y, j'en", rule: "je drops its e: j'y, j'en", eg: "J'y vais. J'en veux deux." },
+        { label: "ne … pas", rule: "ne goes before y / en, pas after the verb", eg: "Je n'y vais pas. Il n'en a pas." },
+        { label: "two verbs", rule: "before the infinitive", eg: "Je vais y aller." },
+      ],
+    }],
   },
   "w10-connectors": {
     patch: {

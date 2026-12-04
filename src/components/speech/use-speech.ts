@@ -62,7 +62,7 @@ export function useSpeech(defaultRate = 0.9) {
     const all = synth.getVoices();
     const v = voice ?? pickVoice(all, tag);
     if (!v && all.length) { reportMissingVoice(); return; } // only other-language voices: stay silent
-    const u = new SpeechSynthesisUtterance(text.replace(/___/g, "…"));
+    const u = new SpeechSynthesisUtterance(text.replace(/___/g, "…").replace(/\s*→\s*/g, ". "));
     u.lang = tag;
     if (v) u.voice = v;
     u.rate = rate;

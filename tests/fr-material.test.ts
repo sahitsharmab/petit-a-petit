@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { FR_MATERIAL } from "@/lib/content/fr-material";
 import { courseSkills, getSkill } from "@/lib/content/curriculum";
 import { conjugate } from "@/lib/french/conjugate";
+import { BANK } from "@/lib/content/bank";
+import { DE_BANK } from "@/lib/content/de/bank";
 
 describe("French lesson material", () => {
   it("every patch matches a real section, so no material is silently dropped", () => {
@@ -38,6 +40,14 @@ describe("French lesson material", () => {
         const part = conjugate(v, "passe_compose", "il").predicate.split(" ").pop()!;
         if (part !== regular(v)) expect(text, `${s.id}: ${v} → ${part}`).toContain(part);
       }
+    }
+  });
+
+  it("topics with rewrite questions show the rewrite (before → after) on the lesson page", () => {
+    for (const [id, bank] of [...Object.entries(BANK), ...Object.entries(DE_BANK)]) {
+      if (!bank.transforms?.length) continue;
+      const text = getSkill(id).explanation.map((x) => [x.body, ...(x.points?.map((p) => p.eg ?? "") ?? []), ...(x.examples?.map((e) => e.fr) ?? [])].join(" ")).join(" ");
+      expect(text, id).toMatch(/→/);
     }
   });
 

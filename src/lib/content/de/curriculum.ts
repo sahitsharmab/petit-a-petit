@@ -328,6 +328,11 @@ export const DE_SKILLS: SkillDef[] = [
         { label: "haben", rule: "every other verb", eg: "Ich habe viel gearbeitet." },
       ] },
       { heading: "Conjugate sein", body: "", table: { headers: ["", "gehen"], rows: [["ich", "bin gegangen"], ["du", "bist gegangen"], ["er / sie", "ist gegangen"], ["wir", "sind gegangen"], ["ihr", "seid gegangen"], ["sie / Sie", "sind gegangen"]] } },
+      { heading: "From present to Perfekt", body: "The verb becomes sein in second place; the participle goes to the very end.", points: [
+        { label: "1. sein", rule: "conjugate sein for the subject: bin, bist, ist, sind, seid, sind", eg: "Ich fahre nach München. → Ich bin nach München gefahren." },
+        { label: "2. participle", rule: "everything else stays in place; the participle goes last", eg: "Er kommt um acht. → Er ist um acht gekommen." },
+        { label: "separable", rule: "the prefix joins the participle: auf + ge + standen", eg: "Sie steht früh auf. → Sie ist früh aufgestanden." },
+      ] },
       { heading: "No agreement", body: "Unlike French, the participle never changes: er ist gekommen, sie ist gekommen, sie sind gekommen." },
     ],
     tip: "If you could draw an arrow from A to B, it's probably sein.",
@@ -354,7 +359,11 @@ export const DE_SKILLS: SkillDef[] = [
     explanation: [
       { heading: "Dative articles", body: "", table: { headers: ["", "masc.", "fem.", "neuter", "plural"], rows: [["the", "dem", "der", "dem", "den (+n)"], ["a", "einem", "einer", "einem", "—"]] } },
       { heading: "After these prepositions", body: "aus, bei, mit, nach, seit, von, zu always take the dative: mit dem Zug, bei der Bank, nach dem Essen, seit einem Jahr.", examples: [{ fr: "Ich fahre mit dem Fahrrad zur Arbeit.", en: "I cycle to work." }] },
-      { heading: "Dative pronouns", body: "mir (to me), dir (to you), ihm (to him), ihr (to her), uns, euch, ihnen / Ihnen. Verbs: helfen, gefallen, gehören, danken, schmecken.", examples: [{ fr: "Die Wohnung gefällt mir.", en: "I like the flat." }, { fr: "Kannst du mir helfen?", en: "Can you help me?" }] },
+      { heading: "Dative pronouns", body: "mir (to me), dir (to you), ihm (to him), ihr (to her), uns, euch, ihnen / Ihnen. Verbs: helfen, gefallen, gehören, danken, schmecken.", points: [
+        { label: "ihm", rule: "replaces a masculine or neuter person (dem / einem / meinem …)", eg: "Das Auto gehört meinem Bruder. → Das Auto gehört ihm." },
+        { label: "ihr", rule: "replaces a feminine person (der / einer / meiner …)", eg: "Ich helfe meiner Mutter. → Ich helfe ihr." },
+        { label: "ihnen", rule: "replaces people in the plural (den … -n)", eg: "Ich danke den Kindern. → Ich danke ihnen." },
+      ], examples: [{ fr: "Die Wohnung gefällt mir.", en: "I like the flat." }, { fr: "Kannst du mir helfen?", en: "Can you help me?" }] },
     ],
     practice: { types: ["multiple_choice", "fill_blank", "transformation", "sentence_builder", "translation"] },
   }),
@@ -363,7 +372,11 @@ export const DE_SKILLS: SkillDef[] = [
     summary: "Verb second, time before place, and the verb bracket.",
     objectives: ["Keep the verb second after a time word", "Order time – manner – place"],
     explanation: [
-      { heading: "Starting with time", body: "Starting with a time or place is very common — the verb stays second and the subject follows: Morgen fahre ich nach Köln. Am Wochenende haben wir keine Zeit." },
+      { heading: "Starting with time", body: "Starting with a time or place is very common. The verb stays second, so the subject moves after it.", points: [
+        { label: "1. time first", rule: "move the time word to the front", eg: "Ich fahre morgen nach Köln. → Morgen fahre ich nach Köln." },
+        { label: "2. verb second", rule: "the conjugated verb comes straight after it", eg: "Wir haben am Montag frei. → Am Montag haben wir frei." },
+        { label: "3. then the subject", rule: "everything else stays in order; a participle stays at the end", eg: "Ich habe gestern gekocht. → Gestern habe ich gekocht." },
+      ] },
       { heading: "Time – manner – place", body: "When several details pile up: time (wann?) before manner (wie?) before place (wo/wohin?): Ich fahre morgen mit dem Zug nach Köln.", examples: [{ fr: "Wir gehen heute Abend zusammen ins Kino.", en: "We're going to the cinema together this evening." }] },
       { heading: "The verb bracket", body: "Two-part verbs frame the sentence: modal … infinitive, haben/sein … participle, verb … prefix: Ich habe gestern lange gearbeitet." },
     ],
